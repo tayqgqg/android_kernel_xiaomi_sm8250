@@ -12,6 +12,7 @@
 #include <linux/regulator/consumer.h>
 #include <linux/slab.h>
 #include <linux/thermal.h>
+#include <dt-bindings/regulator/qcom,rpmh-regulator-levels.h>
 
 #include "kgsl_device.h"
 #include "kgsl_pwrscale.h"
@@ -2286,6 +2287,22 @@ int kgsl_pwrctrl_init(struct kgsl_device *device)
 		goto error_cleanup_clks;
 	}
 
+    /* Inject 750MHz OC power level at index 0 while preserving 670MHz */
+	if (pwr->pwrlevels[0].gpu_freq == 670000000 &&
+			pwr->num_pwrlevels < KGSL_MAX_PWRLEVELS) {
+		for (i = pwr->num_pwrlevels; i > 0; i--)
+			pwr->pwrlevels[i] = pwr->pwrlevels[i - 1];
+
+		pwr->pwrlevels[0].gpu_freq = 750000000;
+		dev_pm_opp_add(&pdev->dev, 750000000,
+				RPMH_REGULATOR_LEVEL_TURBO);
+		pwr->num_pwrlevels++;
+		if (pwr->default_pwrlevel > 0)
+			pwr->default_pwrlevel++;
+
+	}
+
+	
 	/* Initialize the user and thermal clock constraints */
 
 	pwr->max_pwrlevel = 0;
