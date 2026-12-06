@@ -51,6 +51,8 @@ TOOLCHAIN_BIN="$HOME/zyc-clang/bin"
 export PATH="${TOOLCHAIN_BIN}:${PATH}"
 export ARCH="arm64"
 export SUBARCH="arm64"
+export KBUILD_BUILD_USER="builder"
+export KBUILD_BUILD_HOST="pangu-build-component-system"
 
 # ccache Setup
 export CCACHE_DIR="$HOME/.cache/ccache_mikernel"
@@ -288,7 +290,10 @@ build_target() {
     # ----------------------------------------------------
     # Configuration tweaks
     # ----------------------------------------------------
-    
+    scripts/config --file "${OUT_DIR}/.config" \
+        --set-str LOCALVERSION "-perf" \
+        -d LOCALVERSION_AUTO
+        
     # 1. Baseband-guard configuration (Always applied)
     echo "[*] Injecting Baseband-guard configuration..."
     scripts/config --file "${OUT_DIR}/.config" -e BBG
