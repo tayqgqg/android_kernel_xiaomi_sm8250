@@ -519,7 +519,7 @@ this file is for attribution only of alioth
 	status = "ok";
 	qcom,sec-charger-config = <0>;
 	qcom,usb-icl-ua = <3000000>;
-	qcom,fcc-max-ua = <6000000>;
+	qcom,fcc-max-ua = <6500000>;
 	qcom,fv-max-uv = <4460000>;
 	qcom,non-fcc-fv-max-uv = <4450000>;
 	qcom,dc-icl-ua = <1000000>;
@@ -533,9 +533,9 @@ this file is for attribution only of alioth
 	//qcom,suspend-input-on-debug-batt;
 	qcom,usbpd-phandle = <&pm8150b_pdphy>;
 	qcom,battery-data = <&alioth_batterydata>;
-	mi,six-pin-step-chg-params = <4250000  6000000
-				4450000  5400000
-				4460000  3536000>;
+	mi,six-pin-step-chg-params = <4350000  6500000
+				4450000  5800000
+				4460000  3800000>;
 	mi,six-pin-step-chg;
 	mi,six-pin-soc-th = <22>;
 	mi,fcc-batt-unverify-ua = <2000000>;
@@ -601,9 +601,9 @@ this file is for attribution only of alioth
 				   1600000 1600000 1400000 1200000 1100000 1050000 1000000
 				   950000 500000>;
 	qcom,thermal-fcc-pps-bq
-				= <6000000 5400000 5000000 4400000 4000000 3700000 3500000
-				   3000000 2800000 2500000 2000000 1500000 1000000 700000
-				   300000 100000>;
+				= <6500000 6200000 5800000 5200000 4500000 4000000 3500000
+                   3000000 2800000 2500000 2000000 1500000 1000000 700000
+			       300000 100000>;
 };
 
 &pm8150b_fg {
@@ -664,9 +664,9 @@ this file is for attribution only of alioth
 		compatible = "xiaomi,usbpd-pm";
 		status = "ok";
 		mi,pd-bat-volt-max = <4460>;
-		mi,pd-bat-curr-max = <6000>;
+		mi,pd-bat-curr-max = <6500>;
 		mi,pd-bus-volt-max = <12000>;
-		mi,pd-bus-curr-max = <3000>;
+		mi,pd-bus-curr-max = <3300>;
 		mi,pd-bus-curr-compensate  = <50>;
 		mi,pd-non-ffc-bat-volt-max = <4450>;
 		mi,pd-battery-warm-th = <480>;
@@ -674,7 +674,7 @@ this file is for attribution only of alioth
 		//mi,cp-sec-enable;
 		mi,therm-level-threshold = <12>;
 		mi,chg-enable-k11a;
-		mi,pd-power-max = <33>; /*charge power max : 33W */
+		mi,pd-power-max = <35>; /*charge power max : 33W */
 	};
 
 	alioth_batterydata: qcom,battery-data {
@@ -717,7 +717,7 @@ this file is for attribution only of alioth
 
 &pm8150b_pdphy {
 	mi,non-qcom-pps-ctrl;
-	mi,pd-power-max = <33>; /*charge power max : 33W */
+	mi,pd-power-max = <35>; /*charge power max : 33W */
 };
 
 &smb1390 {
