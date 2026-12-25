@@ -23,6 +23,13 @@ This repository is based on [LineageOS/android_kernel_qcom_sm8250](https://githu
 
 ## Features
 
+### Newly Added
+
+- **KazeSU** manager support with SUSFS, NoMount and CPU spoof. KazeSU also recognizes the KernelSU, KernelSU-Next, SukiSU, BakaSU and KOWX712 managers. Enable it with the KazeSU option in the build workflow.
+- **CPU Input Boost** (Sultan): boosts CPU frequency on touch, key press and screen wake.
+- **WALT CPU governor**: ported from NGK-ULT-V3. Not the default; select `walt` as the governor manually.
+- **Sound Control**: headphone gain (-20 to 20 dB) and mic gain (-10 to 20 dB) in `/sys/kernel/sound_control/`.
+
 This kernel supports [BakaSU](https://github.com/Baka-SU/BakaSU) & [SuSFS](https://gitlab.com/simonpunk/susfs4ksu) & [NoMount](https://github.com/maxsteeel/nomount) & [BORE](https://github.com/firelzrd/bore-scheduler) (Burst-Oriented Response Enhancer) scheduler & [ADIOS](https://github.com/firelzrd/adios) (Adaptive Deadline I/O Scheduler).  
 Please install the BakaSU Manager by yourself.  
 The NoKernelSU version supports Magisk and APatch (and their forks).  
