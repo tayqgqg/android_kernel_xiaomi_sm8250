@@ -230,9 +230,7 @@ p = os.path.join(root, "policy/app_profile.c")
 open(p, "a").write("""
 void ksu_disable_seccomp(void)
 {
-    spin_lock_irq(&current->sighand->siglock);
     disable_seccomp();
-    spin_unlock_irq(&current->sighand->siglock);
 }
 """)
 sub("hook/setuid_hook.c", "        ksu_install_fd();\n        return 0;", """        ksu_install_fd();
