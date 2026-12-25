@@ -364,3 +364,30 @@ s = s.replace(anchor, """#if defined(CONFIG_ARM64) && LINUX_VERSION_CODE < KERNE
 
 """ + anchor)
 open(p, "w").write(s)
+
+# Also accept the managers of other KernelSU forks (certificates from their own repos).
+sub("manager/apk_sign.c", """bool is_manager_apk(char *path)
+{
+    return check_v2_signature(path, EXPECTED_SIZE, EXPECTED_HASH);
+}""", """static const struct {
+    unsigned int size;
+    const char *hash;
+} ksu_manager_certs[] = {
+    { EXPECTED_SIZE, EXPECTED_HASH }, /* KazeSU */
+    { 0x033b, "c371061b19d8c7d7d6133c6a9bafe198fa944e50c1b31c9d8daa8d7f1fc2d2d6" }, /* KernelSU */
+    { 0x3e6, "79e590113c4c4c0c222978e413a5faa801666957b1212a328e46c00c69821bf7" }, /* KernelSU-Next */
+    { 0x35c, "947ae944f3de4ed4c21a7e4f7953ecf351bfa2b36239da37a34111ad29993eef" }, /* SukiSU-Ultra */
+    { 0x377, "d3469712b6214462764a1d8d3e5cbe1d6819a0b629791b9f4101867821f1df64" }, /* BakaSU */
+    { 0x375, "484fcba6e6c43b1fb09700633bf2fb4758f13cb0b2f4457b80d075084b26c588" }, /* KOWX712 */
+};
+
+bool is_manager_apk(char *path)
+{
+    int i;
+
+    for (i = 0; i < ARRAY_SIZE(ksu_manager_certs); i++) {
+        if (check_v2_signature(path, ksu_manager_certs[i].size, ksu_manager_certs[i].hash))
+            return true;
+    }
+    return false;
+}""")
