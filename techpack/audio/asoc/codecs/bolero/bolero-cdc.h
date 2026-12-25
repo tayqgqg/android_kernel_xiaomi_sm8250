@@ -233,4 +233,19 @@ static int bolero_tx_mclk_enable(struct snd_soc_component *c, bool enable)
 	return 0;
 }
 #endif /* CONFIG_SND_SOC_BOLERO */
+int bolero_sc_get_volsw(struct snd_kcontrol *kcontrol,
+			struct snd_ctl_elem_value *ucontrol);
+int bolero_sc_put_volsw(struct snd_kcontrol *kcontrol,
+			struct snd_ctl_elem_value *ucontrol);
+
+#define BOLERO_SC_SX_TLV(xname, xreg, tlv_array) \
+{	.iface = SNDRV_CTL_ELEM_IFACE_MIXER, .name = (xname), \
+	.access = SNDRV_CTL_ELEM_ACCESS_TLV_READ | \
+		  SNDRV_CTL_ELEM_ACCESS_READWRITE, \
+	.tlv.p = (tlv_array), .info = snd_soc_info_volsw, \
+	.get = bolero_sc_get_volsw, .put = bolero_sc_put_volsw, \
+	.private_value = (unsigned long)&(struct soc_mixer_control) \
+		{ .reg = xreg, .rreg = xreg, .min = -84, .max = 40, \
+		  .platform_max = 40 } }
+
 #endif /* BOLERO_CDC_H */
