@@ -82,7 +82,7 @@ if [ "$ENABLE_KAZESU" -eq 1 ]; then
     [ "$ENABLE_KSU" -eq 0 ] || { echo "[!] Choose ksu or kazesu, not both."; exit 1; }
     bash "${KERNEL_DIR}/kazesu/setup.sh"
     echo "[*] Setting up NoMount..."
-    curl -LSs "https://raw.githubusercontent.com/maxsteeel/nomount/refs/heads/dev/kernel/setup.sh" | bash -s cd1cc93
+    curl -fLSs --retry 3 "https://raw.githubusercontent.com/maxsteeel/nomount/refs/heads/dev/kernel/setup.sh" | bash -s cd1cc93
 elif [ "$ENABLE_KSU" -eq 1 ]; then
     echo "==========================================="
     echo " [*] Initializing KernelSU (BakaSU) Setup"
