@@ -28,6 +28,7 @@ if [ ! -f "$DEFCONFIG_PATH" ]; then
 fi
 
 ENABLE_KSU=0
+ENABLE_KAZESU=0
 ENABLE_DROIDSPACES=0
 TARGET_OS="both"
 
@@ -36,6 +37,7 @@ shift
 for arg in "$@"; do
     case "$arg" in
         ksu) ENABLE_KSU=1 ;;
+        kazesu) ENABLE_KAZESU=1 ;;
         droidspaces) ENABLE_DROIDSPACES=1 ;;
         miui) TARGET_OS="miui" ;;
         aosp) TARGET_OS="aosp" ;;
@@ -76,7 +78,12 @@ mkdir -p "$CCACHE_DIR"
 # ==========================================
 # KernelSU Setup
 # ==========================================
-if [ "$ENABLE_KSU" -eq 1 ]; then
+if [ "$ENABLE_KAZESU" -eq 1 ]; then
+    [ "$ENABLE_KSU" -eq 0 ] || { echo "[!] Choose ksu or kazesu, not both."; exit 1; }
+    bash "${KERNEL_DIR}/kazesu/setup.sh"
+    echo "[*] Setting up NoMount..."
+    curl -LSs "https://raw.githubusercontent.com/maxsteeel/nomount/refs/heads/dev/kernel/setup.sh" | bash -s cd1cc93
+elif [ "$ENABLE_KSU" -eq 1 ]; then
     echo "==========================================="
     echo " [*] Initializing KernelSU (BakaSU) Setup"
     echo "==========================================="
@@ -309,6 +316,19 @@ build_target() {
             -e NOMOUNT
     fi
 
+    if [ "$ENABLE_KAZESU" -eq 1 ]; then
+        echo "[*] Injecting KazeSU & SUSFS configurations..."
+        scripts/config --file "${OUT_DIR}/.config" \
+            -e KSU \
+            -d KSU_TRACEPOINT_HOOK \
+            -e KSU_MANUAL_HOOK \
+            -e THREAD_INFO_IN_TASK \
+            -e KSU_SUSFS \
+            -e KSU_SUSFS_PRIORITY_UID_FILTER \
+            -e KSU_SUSFS_HIDE_KSU_SUSFS_SYMBOLS \
+            -e NOMOUNT
+    fi
+
     # 3. MIUI configurations
     if [ "$OS_TYPE" == "miui" ]; then
         echo "[*] Injecting MIUI specific configurations..."
@@ -421,6 +441,8 @@ build_target() {
         local KSU_ZIP_STR="NoKernelSU"
         if [ "$ENABLE_KSU" -eq 1 ]; then
             KSU_ZIP_STR="BakaSU-SuSFS-NoMount"
+        elif [ "$ENABLE_KAZESU" -eq 1 ]; then
+            KSU_ZIP_STR="KazeSU-SuSFS-NoMount"
         fi
         local GIT_COMMIT_ID=$(git rev-parse --short=8 HEAD 2>/dev/null || echo "unknown")
         local OS_UPPER=$(echo "$OS_TYPE" | tr '[:lower:]' '[:upper:]')

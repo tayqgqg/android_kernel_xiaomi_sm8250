@@ -27,6 +27,11 @@ on:
         required: true
         type: boolean
         default: false
+      kazesu:
+        description: 'Enable KazeSU + SUSFS (leave KSU off)'
+        required: true
+        type: boolean
+        default: false
       droidspaces:
         description: 'Enable Droidspaces (LXC/Docker) support'
         required: true
@@ -86,6 +91,10 @@ jobs:
         
         if [ "${{ github.event.inputs.ksu }}" == "true" ]; then
           ARGS="$ARGS ksu"
+        fi
+
+        if [ "${{ github.event.inputs.kazesu }}" == "true" ]; then
+          ARGS="$ARGS kazesu"
         fi
 
         if [ "${{ github.event.inputs.droidspaces }}" == "true" ]; then
