@@ -398,3 +398,11 @@ free_b:
 	return ret;
 }
 late_initcall(cpu_input_boost_init);
+
+/* Called by the touchscreen drivers, replaces the one in cpu-boost.c */
+#include <linux/export.h>
+void touch_irq_boost(void)
+{
+	cpu_input_boost_kick();
+}
+EXPORT_SYMBOL(touch_irq_boost);
